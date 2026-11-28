@@ -11,6 +11,14 @@ export const standDesk = (w, d, h) => {
   return [rb(0, h - TOP, 0, w, TOP, d, 'a', 0.006), bx(0, up, 0, 2 * lx, 0.035, 0.08, 'b'), bx(w / 2 - 0.24, h - TOP - 0.02, d / 2 - 0.035, 0.11, 0.02, 0.05, 'dark'),
     ...[-1, 1].flatMap(s => [rb(s * lx, 0, 0, 0.075, 0.025, d * 0.92, 'b', 0.008), bx(s * lx, 0.025, 0, 0.08, split - 0.025, 0.055, 'b'), bx(s * lx, split, 0, 0.066, Math.max(0.01, up - split), 0.042, 'b+'), bx(s * lx, up, 0, 0.05, 0.04, d * 0.8, 'b')])];
 };
+// L-shaped standing desk: main top across the back, a second panel on the right running forward, on a two-leg lifting frame under the main top.
+export const lStandDesk = (w, d, h) => {
+  const md = Math.min(d, w * 0.375), rw = Math.min(w * 0.375, w), y = h - TOP, zm = -d / 2 + md / 2, lx = w * (23 / 63), up = y - 0.04, split = 0.025 + up * 0.56;
+  return [rb(0, y, zm, w, TOP, md, 'a', 0.006), rb(w / 2 - rw / 2, y, -d / 2 + md + (d - md) / 2 - 0.001, rw, TOP, d - md + 0.002, 'a', 0.006),
+    bx(0, up, zm, 2 * lx, 0.035, 0.08, 'b'), bx(-w / 2 + 0.3, y - 0.02, -d / 2 + md - 0.035, 0.11, 0.02, 0.05, 'dark'),
+    bx(w / 2 - rw / 2, up, -d / 2 + md + (d - md) / 2, 0.05, 0.035, d - md - 0.06, 'b'),
+    ...[-1, 1].flatMap(s => [rb(s * lx, 0, zm, 0.075, 0.025, md * 0.92, 'b', 0.008), bx(s * lx, 0.025, zm, 0.08, split - 0.025, 0.055, 'b'), bx(s * lx, split, zm, 0.066, Math.max(0.01, up - split), 0.042, 'b+'), bx(s * lx, up, zm, 0.05, 0.04, md * 0.8, 'b')])];
+};
 const sledDesk = (w, d, h) => [rb(0, h - TOP, 0, w, TOP, d, 'a', 0.006), bx(0, h - TOP - 0.03, -d / 2 + 0.12, w - 0.16, 0.03, 0.02, 'b'),
   ...[-1, 1].flatMap(s => { const x = s * (w / 2 - 0.06), t = 0.028; return [bx(x, 0, 0, t, t, d - 0.08, 'b'), bx(x, h - TOP - t, 0, t, t, d - 0.08, 'b'), bx(x, t, -d / 2 + 0.04 + t / 2, t, h - TOP - 2 * t, t, 'b'), bx(x, t, d / 2 - 0.04 - t / 2, t, h - TOP - 2 * t, t, 'b')]; })];
 const lDesk = (w, d, h) => {
